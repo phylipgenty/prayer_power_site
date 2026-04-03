@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Prayer Power Network</title>
+  <link rel="icon" type="image/png" href="images/PPN logo1.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0; }
+    .blog-card { cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s; padding: 0; overflow: hidden; }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+    .blog-card .card-content { padding: 1.5rem; }
+    .blog-card h3 { color: #1f2c44; margin-bottom: 0.5rem; font-size: 1.4rem; }
+    .blog-date { font-size: 0.8rem; color: #b9722a; margin-bottom: 1rem; display: block; }
+    .blog-excerpt { color: #3b4a66; line-height: 1.4; margin-bottom: 1rem; }
+    .loading, .error { text-align: center; padding: 3rem; }
+    .error { color: red; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      max-width: 800px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      animation: fadeInUp 0.3s ease;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #ccc;
+      transition: 0.2s;
+    }
+    .close-modal:hover { color: #ffcd5c; }
+    .modal .post-title { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .modal .post-date { margin-bottom: 1.5rem; }
+    .modal .post-content p { margin-bottom: 1rem; line-height: 1.6; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/PPN logo1.png" alt="Logo" class="logo-img">
+    PRAYER POWER <span>NETWORK</span>
+  </div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sermons.html">Sermons</a></li>
+    <li><a href="testimonies.html">Testimonies</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="appointment.html">Book appointment</a></li>
+    <li><a href="donate.html" class="donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="section-title"><i class="fas fa-blog"></i> PPN Blog</div>
+    <div id="blog-list" class="blog-grid">
+      <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading posts...</div>
+    </div>
+  </div>
+</main>
+
+<div id="postModal" class="modal">
+  <div class="modal-content glass-card-dark">
+    <span class="close-modal">&times;</span>
+    <h2 id="modalTitle" class="post-title"></h2>
+    <span id="modalDate" class="post-date"></span>
+    <div id="modalContent" class="post-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>©  2026 Prayer Power Network (A Non-Denominational Church) <br> Registered charity number: 1192591 | <a href="#">Terms & Services</a> | Faith, Hope, Love</p>
+  </div>
+</footer>
+
+<script>
+  let postsData = [];
+
+  async function fetchBlogs() {
+    const container = document.getElementById('blog-list');
+    // Try multiple possible paths
+    const possiblePaths = ['blogs.json', './blogs.json', '/blogs.json'];
+    let data = null;
+    let lastError = null;
+
+    for (const path of possiblePaths) {
+      try {
+        console.log(`Trying to fetch: ${path}`);
+        const response = await fetch(path);
+        if (response.ok) {
+          data = await response.json();
+          console.log(`Success with path: ${path}`);
+          break;
+        } else {
+          console.warn(`Failed with path ${path}: ${response.status}`);
+        }
+      } catch (err) {
+        console.warn(`Error with path ${path}:`, err);
+        lastError = err;
+      }
+    }
+
+    if (!data) {
+      container.innerHTML = `<div class="error">
+        <i class="fas fa-exclamation-triangle"></i> Failed to load blogs.<br>
+        Could not find blogs.json. Make sure the file exists in the same folder as blog.html.<br>
+        Technical: ${lastError ? lastError.message : 'File not found'}
+      </div>`;
+      return;
+    }
+
+    postsData = data.posts || [];
+    if (postsData.length === 0) {
+      container.innerHTML = '<p>No blog posts yet. Check back soon!</p>';
+      return;
+    }
+    displayBlogs(postsData);
+  }
+
+  function displayBlogs(posts) {
+    const container = document.getElementById('blog-list');
+    container.innerHTML = posts.map((post, index) => `
+      <div class="blog-card glass-card-light" data-index="${index}">
+        <div class="card-content">
+          <h3>${escapeHtml(post.title)}</h3>
+          <span class="blog-date"><i class="far fa-calendar-alt"></i> ${post.date || ''}</span>
+          <div class="blog-excerpt">${stripHtml(post.content).substring(0, 150)}...</div>
+          <button class="reminder-btn read-more-btn" data-index="${index}" style="margin-top:1rem;">Read More →</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.read-more-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.getAttribute('data-index'));
+        openModal(idx);
+      });
+    });
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('.read-more-btn')) {
+          const idx = parseInt(card.getAttribute('data-index'));
+          openModal(idx);
+        }
+      });
+    });
+  }
+
+  function openModal(index) {
+    const post = postsData[index];
+    if (!post) return;
+    document.getElementById('modalTitle').innerHTML = escapeHtml(post.title);
+    document.getElementById('modalDate').innerHTML = `<i class="far fa-calendar-alt"></i> ${post.date || ''}`;
+    document.getElementById('modalContent').innerHTML = post.content || '<p>Content not available.</p>';
+    document.getElementById('postModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('postModal').style.display = 'none';
+  }
+
+  function stripHtml(html) {
+    if (!html) return '';
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    return div.textContent || div.innerText || '';
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Modal close handlers
+  const modal = document.getElementById('postModal');
+  const closeBtn = document.querySelector('.close-modal');
+  closeBtn.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+  }
+
+  fetchBlogs();
+</script>
+</body>
+</html>

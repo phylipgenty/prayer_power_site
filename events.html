@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Prayer Power Network</title>
+  <link rel="icon" type="image/png" href="images/PPN logo1.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .events-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .event-card {
+      flex: 1;
+      min-width: 280px;
+      max-width: 400px;
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+    }
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+    .event-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .event-info {
+      padding: 1.5rem;
+    }
+    .event-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f2c44;
+      margin-bottom: 0.5rem;
+    }
+    .event-date {
+      font-size: 0.9rem;
+      color: #b9722a;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .event-description {
+      color: #3b4a66;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .event-location {
+      font-size: 0.85rem;
+      color: #5c6e8c;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #3b4a66;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/PPN logo1.png" alt="Logo" class="logo-img">
+    PRAYER POWER <span>NETWORK</span>
+  </div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sermons.html">Sermons</a></li>
+    <li><a href="testimonies.html">Testimonies</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="appointment.html">Book appointment</a></li>
+    <li><a href="donate.html" class="donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="section-title"><i class="fas fa-calendar-alt"></i> Upcoming & Past Events</div>
+    <div class="section-intro">
+      <p>Join us at our gatherings across the UK. Experience God's power in worship, prayer, and fellowship.</p>
+    </div>
+    <div class="events-grid">
+      <!-- Edinburgh Event -->
+      <div class="event-card glass-card-light">
+        <img src="images/sermon-dominion.jpeg" 
+             alt="Edinburgh" class="event-image">
+        <div class="event-info">
+          <h3 class="event-title">Edinburgh Revival Conference</h3>
+          <div class="event-date"><i class="far fa-calendar-alt"></i> May 15-17, 2025</div>
+          <div class="event-location"><i class="fas fa-map-marker-alt"></i> Edinburgh, Scotland</div>
+          <p class="event-description">A three-day revival conference with prophetic worship, healing services, and life-changing teachings. Come expectant!</p>
+        </div>
+      </div>
+      <!-- Birmingham Event -->
+      <div class="event-card glass-card-light">
+        <img src="images/sermon-persistent-prayer.jpeg" 
+             alt="Birmingham" class="event-image">
+        <div class="event-info">
+          <h3 class="event-title">Leaders and Ministers Retreat</h3>
+          <div class="event-date"><i class="far fa-calendar-alt"></i> 26 Feb - 6th March 2025</div>
+          <div class="event-location"><i class="fas fa-map-marker-alt"></i> Birmingham, England</div>
+          <p class="event-description">An all-night prayer vigil and worship experience. Breakthrough, deliverance, and fresh fire. Don't miss it!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>©  2026 Prayer Power Network (A Non-Denominational Church) <br> Registered charity number: 1192591 | <a href="#">Terms & Services</a> | Faith, Hope, Love</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+  }
+</script>
+</body>
+</html>

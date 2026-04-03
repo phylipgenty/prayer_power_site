@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prayer Power Network | Experience Supernatural Intervention</title>
+  <link rel="icon" type="image/png" href="images/PPN logo1.png">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+  <img src="images/PPN logo1.png" alt="Prayer Power Network Logo" class="logo-img">
+  PRAYER POWER <span>NETWORK</span>
+</div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sermons.html">Sermons</a></li>
+    <li><a href="testimonies.html">Testimonies</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="appointment.html" id="bookAppointmentBtn">Book appointment</a></li>
+    <li><a href="donate.html" class="donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- Hero Section with Slideshow Background -->
+<div class="hero" id="home">
+  <!-- Slideshow images container -->
+  <div class="slideshow-container">
+    <div class="slide fade" style="background-image: url('images/img1.jpeg');"></div>
+    <div class="slide fade" style="background-image: url('images/img2.jpeg');"></div>
+    <div class="slide fade" style="background-image: url('images/img3_1.jpeg');"></div>
+    <!-- Add more slides as needed -->
+  </div>
+
+  <!-- Dark overlay (semi-transparent for readability) -->
+  <div class="hero-overlay"></div>
+
+  <!-- Cross element -->
+  <div class="hero-cross"></div>
+
+  <!-- Button only (text removed) -->
+  <div class="hero-content">
+    <button class="btn-primary" id="watchLiveNowBtn">
+      <i class="fas fa-play-circle"></i>
+      <a href="https://www.youtube.com/@henryonyirioha_ppn" target="_blank">WATCH LIVE NOW</a>
+    </button>
+  </div>
+</div>
+
+  <div class="container">
+    <div class="cards-row">
+  <div class="feature-card-img" id="joinCard" data-action="join">
+    <div class="card-overlay"></div>
+    <div class="card-content">
+      <i class="fas fa-users"></i>
+      <h3>JOIN OUR PRAYER NETWORK</h3>
+      <p>Connect with a global community of believers</p>
+    </div>
+  </div>
+  <div class="feature-card-img" id="liveCard" data-action="live">
+    <div class="card-overlay"></div>
+    <div class="card-content">
+      <i class="fas fa-video"></i>
+      <h3>WATCH LIVE STREAMS</h3>
+      <p>Experience worship and prophetic declarations</p>
+    </div>
+  </div>
+  <div class="feature-card-img" id="prayerCard" data-action="prayer">
+    <div class="card-overlay"></div>
+    <div class="card-content">
+      <i class="fas fa-envelope-open-text"></i>
+      <h3>SEND PRAYER REQUESTS</h3>
+      <p>Let our community intercede on your behalf</p>
+    </div>
+  </div>
+</div>
+
+    <!-- Latest Videos section -->
+    <div>
+      <div class="section-title"><i class="fas fa-photo-video"></i> Latest Videos</div>
+      <div class="videos-grid" id="latestVideosGrid"></div>
+    </div>
+
+    <!-- Upcoming Livestreams + Testimonies double column -->
+    <div class="double-column">
+  <div class="upcoming-box glass-card-light">
+    <h3><i class="fas fa-calendar-alt"></i> Upcoming Livestreams</h3>
+    <!-- Calendly inline widget embed -->
+    <div class="calendly-inline-widget" data-url="https://calendly.com/media-prayerpowernetwork/30min" style="min-width:320px;height:630px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  </div>
+  <div class="testimonies-box glass-card-light">
+    <h3><i class="fas fa-comment-dots"></i> Testimonies</h3>
+    <div id="testimoniesContainer"></div>
+  </div>
+</div>
+
+    <!-- Daily Prayer Notifications -->
+    <div class="newsletter glass-card-light">
+  <h3><i class="fas fa-bell"></i> Get Daily Prayer Notifications</h3>
+  <p>Sign up to receive daily prayer alerts, encouragement, and updates straight to your inbox.</p>
+  <form action="https://formspree.io/f/xqegyegl" method="POST" class="news-form">
+    <input type="email" name="email" placeholder="Your email address" required>
+    <button type="submit">Sign UP</button>
+  </form>
+</div>
+
+    <!-- Testimonies grid -->
+    <div id="testimoniesFull" style="scroll-margin-top: 90px; margin-top: 2rem;">
+      <div class="section-title"> What Our Community Says</div>
+      <div class="info-grid">
+        <div class="info-card glass-card-light">“My marriage was restored after joining the prayer line. God answered!”<br/>— <strong>Ruth, Kenya</strong></div>
+        <div class="info-card glass-card-light">“I received financial breakthrough within weeks of the prophetic prayers.”<br/>— <strong>James, UK</strong></div>
+        <div class="info-card glass-card-light">“Healed from chronic illness during the Healing Service livestream.”<br/>— <strong>Grace, USA</strong></div>
+      </div>
+    </div>
+  </div>
+  
+<footer>
+  <div class="footer-content">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>©  2026 Prayer Power Network (A Non-Denominational Church) <br> Registered charity number: 1192591 | <a href="#">Terms & Services</a> | Faith, Hope, Love</p>
+  </div>
+</footer>
+
+<!-- Modal overlay & popup for Join Network (social links) -->
+<div id="socialModal" class="modal">
+  <div class="modal-content glass-card-dark">
+    <span class="close-modal">&times;</span>
+    <h3><i class="fas fa-users"></i> Join Our Network</h3>
+    <p>Connect with us on social media:</p>
+    <div class="social-modal-links">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" class="social-icon"><i class="fab fa-youtube"></i> YouTube</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for Prayer Request Form -->
+<div id="prayerModal" class="modal">
+  <div class="modal-content glass-card-dark">
+    <span class="close-modal">&times;</span>
+    <h3><i class="fas fa-envelope-open-text"></i> Send Prayer Request</h3>
+    <form id="prayerForm" action="https://formspree.io/f/mjgpaede" method="POST" class="prayer-form">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <textarea name="message" rows="4" placeholder="Share your prayer request..." required></textarea>
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>

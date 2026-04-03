@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonies | Prayer Power Network</title>
+  <link rel="icon" type="image/png" href="images/PPN logo1.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .testimonies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .testimony-card {
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .testimony-card:hover {
+      transform: translateY(-5px);
+    }
+    .testimony-text {
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      color: #2a3a58;
+    }
+    .testimony-author {
+      font-weight: 600;
+      color: #b9722a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .testimony-author i {
+      font-size: 1.2rem;
+    }
+    .section-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #3b4a66;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/PPN logo1.png" alt="Logo" class="logo-img">
+    PRAYER POWER <span>NETWORK</span>
+  </div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sermons.html">Sermons</a></li>
+    <li><a href="testimonies.html">Testimonies</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="appointment.html">Book appointment</a></li>
+    <li><a href="donate.html" class="donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="section-title"><i class="fas fa-comment-dots"></i> What God Is Doing</div>
+    <div class="section-intro">
+      <p>Real stories of breakthrough, healing, and transformation from our global community.</p>
+    </div>
+    <div class="testimonies-grid" id="testimoniesGrid">
+      <!-- Static testimonies – you can later make this dynamic from a JSON file -->
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“The Birmingham conference shifted my prayer life. I’ll never be the same. Glory to God!”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> David K., Edinburgh</div>
+      </div>
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“After joining PPN prayers, my business turned around and my family received healing. God is faithful!”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> Sarah M., London</div>
+      </div>
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“My marriage was restored after joining the prayer line. God answered!”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> Ruth, Kenya</div>
+      </div>
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“I received financial breakthrough within weeks of the prophetic prayers.”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> James, UK</div>
+      </div>
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“Healed from chronic illness during the Healing Service livestream.”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> Grace, USA</div>
+      </div>
+      <div class="testimony-card glass-card-light">
+        <div class="testimony-text">“The prayer power network has become my family. I’ve seen miracles, signs, and wonders!”</div>
+        <div class="testimony-author"><i class="fas fa-user-circle"></i> Michael, Nigeria</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>©  2026 Prayer Power Network (A Non-Denominational Church) <br> Registered charity number: 1192591 | <a href="#">Terms & Services</a> | Faith, Hope, Love</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle (same as other pages)
+  const toggleBtn = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+  }
+</script>
+</body>
+</html>

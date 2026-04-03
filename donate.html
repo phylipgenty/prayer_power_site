@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Donate | Prayer Power Network</title>
+  <link rel="icon" type="image/png" href="images/PPNlogo1.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/donate.css">
+ 
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/PPN logo1.png" alt="Logo" class="logo-img">
+    PRAYER POWER <span>NETWORK</span>
+  </div>
+  <div class="menu-icon" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="sermons.html">Sermons</a></li>
+    <li><a href="testimonies.html">Testimonies</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="appointment.html">Book appointment</a></li>
+    <li><a href="donate.html" class="donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="donate-wrapper">
+      <div class="glass-card-light donate-card">
+        <h1><i class="fas fa-heart"></i> Support the Mission</h1>
+        <p>Your generous gift helps us reach more souls, support missions, and keep prayer alive worldwide.</p>
+
+        <!-- Bank Account Details (for manual transfer) -->
+        <div class="bank-details">
+          <h3><i class="fas fa-university"></i> Bank Transfer Details</h3>
+          <p><span class="highlight">Account Name:</span> PRAYER POWER NETWORK</p>
+          <p><span class="highlight">Bank:</span> NATIONAL WESTMINSTER BANK PLC</p>
+          <p><span class="highlight">Sort Code:</span> 60-01-16</p>
+          <p><span class="highlight">Account Number:</span> 45330514</p>
+          <p><span class="highlight">WhatsApp:</span> 
+            <a href="https://wa.me/447990348763" target="_blank" class="whatsapp-link">
+              <i class="fab fa-whatsapp"></i> +44 7990 348763
+            </a>
+          </p>
+          <p style="font-size:0.85rem; margin-top:0.5rem;">For manual donations, please use the above bank details. You can also WhatsApp us for assistance.</p>
+        </div>
+
+        <!-- Formspree form – replace YOUR_DONATE_FORM_ID with your actual Formspree ID -->
+        <form class="donate-form" action="https://formspree.io/f/xdapwpeo" method="POST">
+          <input type="text" name="name" placeholder="Full name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="donation_amount" required>
+            <option value="">Select donation amount</option>
+            <option value="$10">$10</option>
+            <option value="$25">$25</option>
+            <option value="$50">$50</option>
+            <option value="$100">$100</option>
+            <option value="Other">Other (specify below)</option>
+          </select>
+          <input type="text" name="other_amount" placeholder="If other, specify amount">
+          <select name="donation_frequency" required>
+            <option value="one-time">One-time</option>
+            <option value="monthly">Monthly</option>
+          </select>
+          <textarea name="message" rows="3" placeholder="Leave a prayer request or message (optional)"></textarea>
+          <button type="submit">Donate Now</button>
+        </form>
+        <p class="secure-note"><i class="fas fa-lock"></i> Secure donation via Formspree. Your data is safe.</p>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/prayerpowernetwork" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/channel/UCS1lJ8S-1KBpQavhqSiwehQ?view_as=subscriber" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/prayerpower_network?igshid=1uq96q3sm1toz" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>© 2026 Prayer Power Network (A Non-Denominational Church) <br> Registered charity number: 1192591 | <a href="#">Terms & Services</a> | Faith, Hope, Love</p>
+  </div>
+</footer>
+
+<script src="donate.js"></script>
+</body>
+</html>
